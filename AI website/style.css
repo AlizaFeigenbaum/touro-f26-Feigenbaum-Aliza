@@ -1,0 +1,585 @@
+/* 1. General Colors and Typography */
+
+:root {
+    --cream: #fffbf3;
+    --ink: #304F75;
+    --berry: #AD2E68;
+    --teal: #176B65;
+    --pink: #f5dce4;
+    --lavender: #eae2f3;
+    --mint: #e1efea;
+    --paper: #fffefa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.18;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--teal);
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: var(--berry);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 5px;
+}
+
+.page-width,
+.header-inner,
+.hero-inner,
+.footer-inner {
+    width: min(1160px, 90%);
+    margin: 0 auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    z-index: 5;
+    padding: .75rem 1rem;
+    background: var(--paper);
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+
+/* 2. Header and Navigation - Flexbox */
+
+.site-header {
+    border-bottom: 1px solid #e4d9d6;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 0;
+}
+
+.site-name {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: var(--berry);
+    text-decoration: none;
+}
+
+.site-name span {
+    color: var(--teal);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    display: inline-block;
+    padding: .35rem 0;
+    color: var(--ink);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--berry);
+    text-decoration: underline;
+}
+
+
+/* 3. Hero Section - CSS Grid */
+
+.hero {
+    background: var(--pink);
+    border-radius: 0 0 50% 5% / 0 0 7% 2%;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    min-height: 420px;
+    padding: 3.5rem 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    letter-spacing: -.035em;
+    margin-bottom: 1.25rem;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--berry);
+    font-style: italic;
+    transform: rotate(-2deg);
+}
+
+.poem {
+    font-size: 1.13rem;
+    line-height: 1.8;
+    margin-bottom: 1.7rem;
+}
+
+.craft-button {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    border-radius: 50px;
+    padding: .85rem 1.45rem;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 3px 4px 0 #b8cfca;
+}
+
+.craft-button:hover {
+    background: #194744;
+    animation: gentle-wiggle .45s ease-in-out;
+}
+
+.craft-button span {
+    margin-left: .35rem;
+}
+
+
+/* 4. CSS Animation */
+
+@keyframes gentle-wiggle {
+
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    35% {
+        transform: rotate(-2deg);
+    }
+
+    70% {
+        transform: rotate(2deg);
+    }
+
+}
+
+
+/* 5. Dr. Seuss-Inspired Trees */
+
+.seuss-grove {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3%;
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+    padding: 14px 6px 12px;
+
+    background: radial-gradient(
+        ellipse 48% 8px at center bottom,
+        #b8d3c4 95%,
+        transparent 100%
+    );
+}
+
+.seuss-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+}
+
+/* Fluffy treetop */
+
+.seuss-puff {
+    width: 100%;
+    max-width: 126px;
+    aspect-ratio: 1.05;
+    flex-shrink: 0;
+    margin-bottom: -15px;
+    z-index: 1;
+
+    background: radial-gradient(
+        ellipse at 35% 30%,
+        var(--puff-light),
+        var(--puff-color) 78%
+    );
+
+    clip-path: polygon(
+        43% 9%, 49% 0%, 55% 9%, 65% 2%,
+        66% 13%, 79% 7%, 77% 21%, 91% 17%,
+        86% 30%, 98% 29%, 91% 41%, 100% 47%,
+        91% 53%, 99% 65%, 86% 65%, 92% 79%,
+        77% 75%, 80% 92%, 66% 84%, 63% 97%,
+        53% 89%, 47% 100%, 41% 88%, 29% 96%,
+        30% 83%, 15% 89%, 20% 74%, 6% 76%,
+        12% 62%, 0% 58%, 11% 47%, 1% 38%,
+        16% 36%, 9% 23%, 24% 25%, 23% 11%,
+        36% 18%, 35% 3%
+    );
+}
+
+/* Striped tree trunk */
+
+.seuss-stem {
+    width: 10px;
+    height: var(--stem-height);
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 1px solid #76614c;
+
+    background: repeating-linear-gradient(
+        -20deg,
+        #efd28a 0 11px,
+        #51454b 11px 17px
+    );
+}
+
+/* Individual Trees */
+
+.pink-tree {
+    --puff-color: #d77395;
+    --puff-light: #f3afc3;
+    --stem-height: 155px;
+    transform: rotate(-5deg);
+    transform-origin: bottom center;
+}
+
+.yellow-tree {
+    --puff-color: #dbad49;
+    --puff-light: #ffe49b;
+    --stem-height: 215px;
+}
+
+.purple-tree {
+    --puff-color: #a88bc8;
+    --puff-light: #d9c0eb;
+    --stem-height: 120px;
+    transform: rotate(6deg);
+    transform-origin: bottom center;
+}
+
+
+/* 6. About Section */
+
+.about {
+    max-width: 720px;
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+}
+
+.section-mark {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--berry);
+    margin-bottom: .6rem;
+}
+
+.about h2 {
+    margin-bottom: 1rem;
+}
+
+
+/* 7. Craft Cards - CSS Grid */
+
+.crafts {
+    padding: 1rem 0 4.5rem;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+    display: inline-block;
+    margin-bottom: 0;
+    padding-bottom: .7rem;
+    border-bottom: 3px solid #d28b9f;
+    border-radius: 0 0 45% 10%;
+}
+
+.section-heading h2 span {
+    color: var(--berry);
+    font-style: italic;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.craft-card {
+    --card-color: var(--pink);
+    background: var(--paper);
+    border: 1px solid #e6dcd8;
+    border-radius: 25px 25px 19px 32px;
+    overflow: hidden;
+    box-shadow: 0 5px 0 var(--card-color);
+}
+
+.balloon-card {
+    --card-color: var(--mint);
+}
+
+.door-card {
+    --card-color: var(--lavender);
+}
+
+
+/* Craft Pictures */
+
+.craft-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--card-color);
+}
+
+.card-content {
+    padding: 1.4rem;
+}
+
+.card-content h3 {
+    color: var(--berry);
+    font-size: 1.5rem;
+    margin-bottom: .85rem;
+}
+
+.craft-rhyme {
+    font-family: Georgia, serif;
+    font-size: 1.08rem;
+    font-style: italic;
+    color: var(--teal);
+    line-height: 1.55;
+}
+
+.card-content h4 {
+    color: var(--teal);
+    font-size: 1.05rem;
+    margin: 1.5rem 0 .65rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--card-color);
+}
+
+.supplies,
+.instructions {
+    margin: 0;
+    padding-left: 1.3rem;
+}
+
+.supplies li,
+.instructions li {
+    margin-bottom: .45rem;
+}
+
+.supplies li::marker,
+.instructions li::marker {
+    color: var(--berry);
+    font-weight: bold;
+}
+
+
+/* 8. Footer */
+
+.site-footer {
+    background: var(--mint);
+    border-radius: 3% 50% 0 0 / 5% 10% 0 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 155px;
+    padding: 1.5rem 0;
+    text-align: center;
+}
+
+.footer-tree {
+    flex: 0 0 58px;
+    --puff-color: #a88bc8;
+    --puff-light: #d9c0eb;
+    --stem-height: 55px;
+}
+
+.footer-tree .seuss-puff {
+    margin-bottom: -9px;
+}
+
+.footer-tree .seuss-stem {
+    width: 6px;
+}
+
+.site-footer p {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+}
+
+.site-footer strong {
+    color: var(--berry);
+    font-size: 1.35rem;
+}
+.coming-soon {
+    text-align: center;
+    padding: 2rem;
+    margin: 0 auto 3rem;
+    width: 90%;
+    max-width: 650px;
+    background-color: #eae2f3;
+    border: none;
+    border-radius: 30px 45px 25px 40px;
+}
+
+.coming-soon span {
+    color: var(--berry);
+    font-size: 1.5rem;
+}
+
+.coming-soon h2 {
+    color: var(--berry);
+    margin: 0.5rem 0 1rem;
+}
+
+.coming-soon p {
+    color: var(--teal);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    margin: 0;
+}
+/* 9. Tablet Layout - Two Columns */
+
+@media (max-width: 960px) {
+
+    .craft-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* 10. Mobile Layout - One Column */
+
+@media (max-width: 680px) {
+
+    .header-inner {
+        flex-direction: column;
+        gap: .5rem;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 1.2rem;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 0 1.5rem;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3.2rem);
+    }
+
+    .poem {
+        font-size: 1rem;
+    }
+
+    .seuss-grove {
+        max-width: 255px;
+    }
+
+    .pink-tree {
+        --stem-height: 100px;
+    }
+
+    .yellow-tree {
+        --stem-height: 140px;
+    }
+
+    .purple-tree {
+        --stem-height: 80px;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    .about {
+        padding: 2.5rem 0 1.5rem;
+    }
+
+    .craft-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    .crafts {
+        padding-bottom: 3rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        gap: .75rem;
+    }
+
+    .footer-tree {
+        flex: none;
+        width: 50px;
+        --stem-height: 40px;
+    }
+
+}
+
+
+/* 11. Accessibility - Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .craft-button:hover {
+        animation: none;
+    }
+
+}
