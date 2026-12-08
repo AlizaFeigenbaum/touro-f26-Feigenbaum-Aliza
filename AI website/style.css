@@ -583,3 +583,69 @@ nav a:hover {
     }
 
 }
+/* Swaying Tree Animation */
+
+.seuss-grove .seuss-tree {
+    transform-origin: bottom center;
+    animation: tree-sway 4s ease-in-out;
+}
+
+.yellow-tree {
+    animation-delay: 0.2s;
+}
+
+.purple-tree {
+    animation-delay: 0.4s;
+}
+/* Footer Tree Animation */
+
+.footer-tree {
+    transform-origin: bottom center;
+    animation: footer-sway 4s ease-in-out infinite;
+}
+/* All Trees - Continuous Swaying Animation */
+
+.seuss-grove .seuss-tree,
+.footer-tree {
+    transform-origin: bottom center;
+    animation: tree-sway 4s ease-in-out infinite;
+}
+
+/* Slightly different timing for each tree */
+
+.seuss-grove .yellow-tree {
+    animation-delay: 0.2s;
+}
+
+.seuss-grove .purple-tree {
+    animation-delay: 0.4s;
+}
+
+.footer-tree {
+    animation-delay: 0.6s;
+}
+
+/* Tree Movement */
+
+@keyframes tree-sway {
+    0%, 100% {
+        rotate: 0deg;
+    }
+
+    25% {
+        rotate: -4deg;
+    }
+
+    75% {
+        rotate: 4deg;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .seuss-grove .seuss-tree,
+    .footer-tree {
+        animation: none;
+    }
+}
