@@ -176,7 +176,7 @@ nav a:hover {
 }
 
 
-/* 4. CSS Animation */
+/* 4. Button Animation */
 
 @keyframes gentle-wiggle {
 
@@ -222,7 +222,8 @@ nav a:hover {
     flex: 1;
 }
 
-/* Fluffy treetop */
+
+/* Fluffy Treetop */
 
 .seuss-puff {
     width: 100%;
@@ -252,7 +253,8 @@ nav a:hover {
     );
 }
 
-/* Striped tree trunk */
+
+/* Striped Tree Trunk */
 
 .seuss-stem {
     width: 10px;
@@ -267,6 +269,7 @@ nav a:hover {
         #51454b 11px 17px
     );
 }
+
 
 /* Individual Trees */
 
@@ -458,6 +461,10 @@ nav a:hover {
     color: var(--berry);
     font-size: 1.35rem;
 }
+
+
+/* More Crafts Coming Soon */
+
 .coming-soon {
     text-align: center;
     padding: 2rem;
@@ -486,6 +493,8 @@ nav a:hover {
     font-size: 1.15rem;
     margin: 0;
 }
+
+
 /* 9. Tablet Layout - Two Columns */
 
 @media (max-width: 960px) {
@@ -583,6 +592,8 @@ nav a:hover {
     }
 
 }
+
+
 /* Swaying Tree Animation */
 
 .seuss-grove .seuss-tree {
@@ -597,12 +608,16 @@ nav a:hover {
 .purple-tree {
     animation-delay: 0.4s;
 }
+
+
 /* Footer Tree Animation */
 
 .footer-tree {
     transform-origin: bottom center;
     animation: footer-sway 4s ease-in-out infinite;
 }
+
+
 /* All Trees - Continuous Swaying Animation */
 
 .seuss-grove .seuss-tree,
@@ -611,7 +626,8 @@ nav a:hover {
     animation: tree-sway 4s ease-in-out infinite;
 }
 
-/* Slightly different timing for each tree */
+
+/* Slightly Different Timing for Each Tree */
 
 .seuss-grove .yellow-tree {
     animation-delay: 0.2s;
@@ -625,9 +641,11 @@ nav a:hover {
     animation-delay: 0.6s;
 }
 
+
 /* Tree Movement */
 
 @keyframes tree-sway {
+
     0%, 100% {
         rotate: 0deg;
     }
@@ -639,13 +657,180 @@ nav a:hover {
     75% {
         rotate: 4deg;
     }
+
 }
+
 
 /* Accessibility - Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
+
     .seuss-grove .seuss-tree,
     .footer-tree {
         animation: none;
     }
+
+}
+
+
+/* 12. Falling Confetti - Desktop and Mobile */
+
+/* Alternate Navigation Anchors */
+
+#home, #crafts, #about {
+    position: relative;
+}
+
+.confetti-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+
+.confetti-link-alt {
+    display: none;
+}
+
+
+/* Switch Between Navigation Links */
+
+body:has(#home:target, #crafts:target, #about:target) .confetti-link {
+    display: none;
+}
+
+body:has(#home:target, #crafts:target, #about:target) .confetti-link-alt {
+    display: inline-block;
+}
+
+
+/* Full-Screen Confetti Layer */
+
+.nav-confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* Individual Confetti Pieces */
+
+.nav-confetti span {
+    position: absolute;
+    top: -24px;
+    left: var(--x);
+    width: 9px;
+    height: 15px;
+    background: #e85b91;
+    border-radius: 2px;
+    opacity: 0;
+
+    --fall-time: 2.4s;
+    --delay: 0s;
+    --drift: 18px;
+    --spin: 420deg;
+}
+
+
+/* Confetti Colors and Movement */
+
+.nav-confetti span:nth-child(4n + 2) {
+    background: #e9bc43;
+    --fall-time: 2.8s;
+    --delay: .15s;
+    --drift: -22px;
+    --spin: -360deg;
+}
+
+.nav-confetti span:nth-child(4n + 3) {
+    background: #32b4a4;
+    border-radius: 50%;
+    height: 9px;
+    --fall-time: 2.2s;
+    --delay: .35s;
+    --drift: 12px;
+}
+
+.nav-confetti span:nth-child(4n + 4) {
+    background: #a689d6;
+    --fall-time: 2.65s;
+    --delay: .5s;
+    --drift: -18px;
+    --spin: -540deg;
+}
+
+.nav-confetti span:nth-child(7n) {
+    --delay: .75s;
+    --fall-time: 2.1s;
+    width: 6px;
+}
+
+
+/* Trigger Confetti on Navigation Clicks */
+
+body:has(#home:target, #crafts:target, #about:target) .nav-confetti span {
+    animation: confetti-fall-a var(--fall-time) linear var(--delay) both;
+}
+
+body:has(#home-again:target, #crafts-again:target, #about-again:target) .nav-confetti span {
+    animation: confetti-fall-b var(--fall-time) linear var(--delay) both;
+}
+
+
+/* Falling Confetti Animations */
+
+@keyframes confetti-fall-a {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0);
+    }
+
+    5%, 90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), calc(100vh + 50px))
+                   rotate(var(--spin));
+    }
+
+}
+
+@keyframes confetti-fall-b {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0);
+    }
+
+    5%, 90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), calc(100vh + 50px))
+                   rotate(var(--spin));
+    }
+
+}
+
+
+/* Confetti Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nav-confetti {
+        display: none;
+    }
+
+    .nav-confetti span {
+        animation: none !important;
+    }
+
 }

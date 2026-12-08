@@ -14,6 +14,8 @@
     <!-- Header and Navigation -->
 
     <header class="site-header" id="home">
+        <span class="confetti-anchor" id="home-again" aria-hidden="true"></span>
+
         <div class="header-inner">
 
             <a class="site-name" href="#home">
@@ -22,9 +24,20 @@
 
             <nav aria-label="Main navigation">
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#crafts">Crafts</a></li>
-                    <li><a href="#about">About</a></li>
+                    <li>
+                        <a class="confetti-link" href="#home">Home</a>
+                        <a class="confetti-link-alt" href="#home-again">Home</a>
+                    </li>
+
+                    <li>
+                        <a class="confetti-link" href="#crafts">Crafts</a>
+                        <a class="confetti-link-alt" href="#crafts-again">Crafts</a>
+                    </li>
+
+                    <li>
+                        <a class="confetti-link" href="#about">About</a>
+                        <a class="confetti-link-alt" href="#about-again">About</a>
+                    </li>
                 </ul>
             </nav>
 
@@ -51,7 +64,12 @@
                         There's always something new to explore!
                     </p>
 
-                    <a class="craft-button" href="#crafts">
+                    <a class="craft-button confetti-link" href="#crafts">
+                        Find Your Next Creation
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a class="craft-button confetti-link-alt" href="#crafts-again">
                         Find Your Next Creation
                         <span aria-hidden="true">↗</span>
                     </a>
@@ -87,12 +105,14 @@
         <section class="about page-width" id="about"
                  aria-labelledby="about-heading">
 
+            <span class="confetti-anchor" id="about-again" aria-hidden="true"></span>
+
             <span class="section-mark" aria-hidden="true">✧</span>
 
             <h2 id="about-heading">A Little Outside the Box</h2>
 
             <p>
-               With a little imagination and a supply or two,
+                With a little imagination and a supply or two,
                 You can dream up a doodad that's wonderfully new!
                 A snip here, a twist there, a splash of surprise,
                 And out pops a thingamajig wiggles and flies!
@@ -104,6 +124,8 @@
 
         <section class="crafts page-width" id="crafts"
                  aria-labelledby="crafts-heading">
+
+            <span class="confetti-anchor" id="crafts-again" aria-hidden="true"></span>
 
             <div class="section-heading">
                 <h2 id="crafts-heading">
@@ -261,15 +283,24 @@
             </div>
 
         </section>
-<section class="coming-soon">
-    <span aria-hidden="true">✦ ♡ ✦</span>
-    <h2>More Crafts Are in Store!</h2>
-    <p>
-        More folds, more fluff, more things to do,<br>
-        New crafty wonders are coming for you!
-    </p>
-</section>
+
+        <!-- More Crafts Coming Soon -->
+
+        <section class="coming-soon">
+
+            <span aria-hidden="true">✦ ♡ ✦</span>
+
+            <h2>More Crafts Are in Store!</h2>
+
+            <p>
+                More folds, more fluff, more things to do,<br>
+                New crafty wonders are coming for you!
+            </p>
+
+        </section>
+
     </main>
+
     <!-- Footer -->
 
     <footer class="site-footer">
@@ -289,6 +320,45 @@
         </div>
 
     </footer>
+
+    <!-- Falling Confetti -->
+
+    <div class="nav-confetti" aria-hidden="true">
+
+        <span style="--x: 2%"></span>
+        <span style="--x: 5%"></span>
+        <span style="--x: 9%"></span>
+        <span style="--x: 12%"></span>
+        <span style="--x: 15%"></span>
+        <span style="--x: 19%"></span>
+        <span style="--x: 22%"></span>
+        <span style="--x: 25%"></span>
+        <span style="--x: 28%"></span>
+        <span style="--x: 32%"></span>
+        <span style="--x: 35%"></span>
+        <span style="--x: 38%"></span>
+        <span style="--x: 41%"></span>
+        <span style="--x: 44%"></span>
+        <span style="--x: 47%"></span>
+        <span style="--x: 50%"></span>
+        <span style="--x: 53%"></span>
+        <span style="--x: 56%"></span>
+        <span style="--x: 59%"></span>
+        <span style="--x: 62%"></span>
+        <span style="--x: 65%"></span>
+        <span style="--x: 68%"></span>
+        <span style="--x: 71%"></span>
+        <span style="--x: 74%"></span>
+        <span style="--x: 77%"></span>
+        <span style="--x: 80%"></span>
+        <span style="--x: 83%"></span>
+        <span style="--x: 86%"></span>
+        <span style="--x: 89%"></span>
+        <span style="--x: 92%"></span>
+        <span style="--x: 95%"></span>
+        <span style="--x: 98%"></span>
+
+    </div>
 
 </body>
 </html>
